@@ -15,6 +15,7 @@ SELECT p.name, SUM(s.duration) AS Duration
 FROM playlists p
 JOIN playlist_stream_join psj ON p.uid = psj.playlist_id
 JOIN streams s ON psj.stream_id = s.uid
-GROUP BY p.name;
+-- Grouped by uid: NewPipe allows two playlists with the same name.
+GROUP BY p.uid, p.name;
 
 SELECT * FROM TotalDuration;
